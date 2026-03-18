@@ -1,0 +1,327 @@
+@import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap");
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --radius: 0.75rem;
+
+    /* Deep dark theme colors using OKLCH */
+    --background: 0.08 0 0;
+    --foreground: 0.98 0 0;
+    --card: 0.12 0 0;
+    --card-foreground: 0.98 0 0;
+    --popover: 0.12 0 0;
+    --popover-foreground: 0.98 0 0;
+    --primary: 0.92 0 0;
+    --primary-foreground: 0.12 0 0;
+    --secondary: 0.16 0 0;
+    --secondary-foreground: 0.98 0 0;
+    --muted: 0.16 0 0;
+    --muted-foreground: 0.65 0 0;
+
+    /* Neon green accent */
+    --accent: 0.84 0.28 145;
+    --accent-foreground: 0.08 0 0;
+
+    --destructive: 0.6 0.25 27;
+    --destructive-foreground: 0.98 0 0;
+    --border: 0.2 0 0;
+    --input: 0.2 0 0;
+    --ring: 0.84 0.28 145;
+
+    --chart-1: 0.84 0.28 145;
+    --chart-2: 0.6 0.18 180;
+    --chart-3: 0.55 0.15 300;
+    --chart-4: 0.7 0.2 60;
+    --chart-5: 0.75 0.18 30;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  html {
+    scroll-behavior: smooth;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
+    cursor: none;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 10px;
+  }
+
+  ::-webkit-scrollbar-track {
+    @apply bg-background;
+  }
+
+  ::-webkit-scrollbar-thumb {
+    background: oklch(var(--accent) / 0.3);
+    border-radius: 9999px;
+  }
+
+  ::-webkit-scrollbar-thumb:hover {
+    background: oklch(var(--accent) / 0.5);
+  }
+
+  /* Typography */
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: "Space Grotesk", -apple-system, BlinkMacSystemFont, "Segoe UI",
+      sans-serif;
+    font-weight: 700;
+    line-height: 1.2;
+    letter-spacing: -0.02em;
+  }
+
+  /* Smooth transitions for interactive elements */
+  a,
+  button {
+    transition: all 0.3s ease;
+  }
+
+  /* Ensure minimum tap target size for mobile */
+  @media (pointer: coarse) {
+    button,
+    a {
+      min-height: 44px;
+      min-width: 44px;
+    }
+
+    body {
+      cursor: auto;
+    }
+  }
+
+  /* Fluid typography */
+  h1 {
+    font-size: clamp(2.5rem, 8vw, 6rem);
+  }
+
+  h2 {
+    font-size: clamp(2rem, 5vw, 4rem);
+  }
+
+  h3 {
+    font-size: clamp(1.5rem, 3vw, 2.5rem);
+  }
+
+  p {
+    line-height: 1.7;
+  }
+
+  /* Scroll animations */
+  .scroll-animate {
+    transition: opacity 0.8s ease-out, transform 0.8s ease-out;
+  }
+
+  .scroll-animate.animate-in {
+    opacity: 1 !important;
+    transform: translate(0, 0) scale(1) !important;
+  }
+
+  /* Hero animations - Premium cinematic feel */
+  .hero-logo,
+  .hero-subtitle,
+  .hero-badge {
+    transition: opacity 1.2s cubic-bezier(0.16, 1, 0.3, 1), transform 1.2s
+      cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .hero-logo.animate-in {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+
+  .hero-subtitle.animate-in {
+    opacity: 1 !important;
+    transform: translateY(0) !important;
+  }
+
+  .hero-badge.animate-in {
+    opacity: 1 !important;
+    transform: scale(1) !important;
+  }
+
+  /* Micro-interactions */
+  .hover-lift {
+    transition: transform 0.3s ease;
+  }
+
+  .hover-lift:hover {
+    transform: translateY(-0.25rem);
+  }
+
+  /* Glass morphism effect */
+  .glass {
+    background: oklch(var(--card) / 0.5);
+    backdrop-filter: blur(16px);
+    border: 1px solid oklch(var(--accent) / 0.2);
+  }
+
+  /* Body particle animations - CSS-only for performance */
+  .body-particle {
+    position: absolute;
+    bottom: -20px;
+    border-radius: 50%;
+    background: oklch(var(--accent) / 0.15);
+    opacity: 0;
+    will-change: transform, opacity;
+    animation-timing-function: linear;
+    animation-iteration-count: infinite;
+    transform: translateZ(0); /* Force GPU acceleration */
+  }
+
+  /* Particle animation keyframes */
+  @keyframes float-up {
+    0% {
+      transform: translateY(0) translateX(0);
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.6;
+    }
+    90% {
+      opacity: 0.6;
+    }
+    100% {
+      transform: translateY(-100vh) translateX(0);
+      opacity: 0;
+    }
+  }
+
+  @keyframes float-diagonal-left {
+    0% {
+      transform: translateY(0) translateX(0);
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.5;
+    }
+    90% {
+      opacity: 0.5;
+    }
+    100% {
+      transform: translateY(-100vh) translateX(-30vw);
+      opacity: 0;
+    }
+  }
+
+  @keyframes float-diagonal-right {
+    0% {
+      transform: translateY(0) translateX(0);
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.5;
+    }
+    90% {
+      opacity: 0.5;
+    }
+    100% {
+      transform: translateY(-100vh) translateX(30vw);
+      opacity: 0;
+    }
+  }
+
+  @keyframes drift-left {
+    0% {
+      transform: translateY(0) translateX(0);
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.4;
+    }
+    90% {
+      opacity: 0.4;
+    }
+    100% {
+      transform: translateY(-100vh) translateX(-50vw);
+      opacity: 0;
+    }
+  }
+
+  @keyframes drift-right {
+    0% {
+      transform: translateY(0) translateX(0);
+      opacity: 0;
+    }
+    10% {
+      opacity: 0.4;
+    }
+    90% {
+      opacity: 0.4;
+    }
+    100% {
+      transform: translateY(-100vh) translateX(50vw);
+      opacity: 0;
+    }
+  }
+}
+
+@layer components {
+  /* Custom button styles with micro-interactions */
+  .btn-primary {
+    background: oklch(var(--accent));
+    color: oklch(var(--background));
+    font-weight: 600;
+    padding: 0.75rem 1.5rem;
+    border-radius: 0.5rem;
+    transition: all 0.2s ease;
+  }
+
+  .btn-primary:hover {
+    background: oklch(var(--accent) / 0.9);
+    box-shadow: 0 10px 15px -3px oklch(var(--accent) / 0.2);
+  }
+
+  .btn-primary:active {
+    transform: scale(0.95);
+  }
+
+  /* Card hover effects */
+  .card-hover {
+    transition: all 0.3s ease;
+  }
+
+  .card-hover:hover {
+    box-shadow: 0 20px 25px -5px oklch(var(--accent) / 0.1);
+    transform: translateY(-0.25rem);
+  }
+}
+
+@layer utilities {
+  /* Text shadow utilities */
+  .text-shadow-sm {
+    text-shadow: 0 1px 2px rgba(0, 0, 0, 0.5);
+  }
+
+  .text-shadow-md {
+    text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+  }
+
+  .text-shadow-lg {
+    text-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+  }
+
+  /* Glow effects */
+  .glow-accent {
+    box-shadow: 0 0 20px oklch(var(--accent) / 0.3);
+  }
+
+  .glow-accent-lg {
+    box-shadow: 0 0 40px oklch(var(--accent) / 0.4);
+  }
+}
