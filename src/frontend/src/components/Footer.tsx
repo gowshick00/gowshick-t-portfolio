@@ -1,15 +1,10 @@
-import { Heart } from "lucide-react";
 import { useEffect, useState } from "react";
-import { SiGithub, SiLinkedin, SiX } from "react-icons/si";
+import { SiInstagram, SiLinkedin } from "react-icons/si";
 import { Skeleton } from "./ui/skeleton";
 
 export default function Footer() {
   const [loaded, setLoaded] = useState(false);
   const currentYear = new Date().getFullYear();
-  const appIdentifier =
-    typeof window !== "undefined"
-      ? encodeURIComponent(window.location.hostname)
-      : "gowshick-portfolio";
 
   useEffect(() => {
     const timer = setTimeout(() => setLoaded(true), 600);
@@ -34,7 +29,6 @@ export default function Footer() {
             ))}
           </div>
           <div className="pt-8 border-t border-accent/20 flex justify-between">
-            <Skeleton className="h-4 w-48" />
             <Skeleton className="h-4 w-48" />
           </div>
         </div>
@@ -81,15 +75,7 @@ export default function Footer() {
               <h4 className="font-semibold mb-4">Connect</h4>
               <div className="flex gap-4">
                 <a
-                  href="https://github.com"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="p-2 rounded-lg bg-accent/10 hover:bg-accent/20 transition-colors"
-                >
-                  <SiGithub className="w-5 h-5" />
-                </a>
-                <a
-                  href="https://linkedin.com"
+                  href="https://www.linkedin.com/in/gowshick-t-292a19225/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-2 rounded-lg bg-accent/10 hover:bg-accent/20 transition-colors"
@@ -97,12 +83,12 @@ export default function Footer() {
                   <SiLinkedin className="w-5 h-5" />
                 </a>
                 <a
-                  href="https://twitter.com"
+                  href="https://www.instagram.com/gowshi_the_destroyer/"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="p-2 rounded-lg bg-accent/10 hover:bg-accent/20 transition-colors"
                 >
-                  <SiX className="w-5 h-5" />
+                  <SiInstagram className="w-5 h-5" />
                 </a>
               </div>
             </div>
@@ -110,18 +96,6 @@ export default function Footer() {
 
           <div className="pt-8 border-t border-accent/20 flex flex-col md:flex-row justify-between items-center gap-4 text-sm text-muted-foreground">
             <p>© {currentYear} GOWSHICK T. All rights reserved.</p>
-            <p className="flex items-center gap-2">
-              Built with <Heart className="w-4 h-4 text-accent fill-accent" />{" "}
-              using{" "}
-              <a
-                href={`https://caffeine.ai/?utm_source=Caffeine-footer&utm_medium=referral&utm_content=${appIdentifier}`}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="text-accent hover:underline"
-              >
-                caffeine.ai
-              </a>
-            </p>
           </div>
         </div>
       </div>
