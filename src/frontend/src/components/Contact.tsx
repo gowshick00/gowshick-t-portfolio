@@ -8,9 +8,7 @@ import { Label } from "./ui/label";
 import { Skeleton } from "./ui/skeleton";
 import { Textarea } from "./ui/textarea";
 
-// 👉 Get your FREE access key from https://web3forms.com
-// Enter your email (thirugowshi00@gmail.com) and paste the key below:
-const WEB3FORMS_ACCESS_KEY = "YOUR_ACCESS_KEY_HERE";
+const WEB3FORMS_ACCESS_KEY = "cee7f342-fbf7-4f48-932d-39797ad3a7af";
 
 export default function Contact() {
   const [loaded, setLoaded] = useState(false);
