@@ -20,6 +20,7 @@ const skillCategories = [
       { name: "Next.js", level: 88 },
       { name: "Astro.js", level: 85 },
       { name: "Bootstrap", level: 90 },
+      { name: "Strapi", level: 80 },
     ],
   },
   {

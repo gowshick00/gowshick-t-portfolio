@@ -75,7 +75,7 @@ export default function About() {
               <p>
                 Specialized in{" "}
                 <span className="text-foreground font-medium">
-                  HTML5, SCSS, JavaScript, Next.js, Astro.js
+                  HTML5, CSS3, SCSS, JavaScript, Next.js, Astro.js
                 </span>
                 , and
                 <span className="text-foreground font-medium">
